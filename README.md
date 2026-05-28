@@ -153,8 +153,48 @@ pip install -r requirements.txt
 python run.py
 ```
 
-#### Debugging WebEngine
-- Open DevTools for current account page: `View -> Open DevTools` (`Ctrl+Shift+I`)
+## 🦀 Rust client (primary entrypoint)
+
+This repository now includes a Rust desktop client using Wry/Tao. The Python app remains available,
+but the Rust binary is the recommended entrypoint for new development.
+
+Current Rust features include a system tray icon with show/hide + quit, background mode (close to tray),
+remembered window size/position, and configurable interface scaling.
+
+### Requirements
+
+- Rust **1.95** (toolchain defined in `rust-toolchain.toml`)
+- System WebView dependencies required by Wry/Tao (GTK/WebKit on Linux)
+- Linux: GTK/WebKitGTK stack (Wayland and X11 supported).
+- Linux tray: `libappindicator3` (or `libayatana-appindicator3`)
+
+### Build and run
+
+```bash
+cargo build
+cargo run -- --list-accounts
+cargo run -- --create-account "Work"
+cargo run -- --account Work
+```
+
+### CLI flags
+
+- `--list-accounts`: list accounts stored in SQLite
+- `--create-account <name>`: create a new account
+- `--account <id|name>`: open a specific account
+- `--scale <factor>`: set interface scale factor (e.g. `1.1`, `1.25`)
+- `--no-tray`: disable tray icon and background mode
+- `--start-hidden`: start minimized to tray (requires tray)
+
+### Data locations
+
+The Rust client stores data in:
+
+- Config: `~/.config/zapzap-rs/config.json`
+- SQLite: `~/.local/share/zapzap-rs/zapzap.sqlite3`
+- Customizations:
+  - Global: `~/.local/share/zapzap-rs/customizations/global/{css,js}`
+  - Account: `~/.local/share/zapzap-rs/customizations/accounts/<id>/{css,js}`
 
 ## 🏗️ Builders
 
